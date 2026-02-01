@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Juggsss🌻✨ Questions From Me</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      max-width: 430px;
+      position: relative;
+    }
+
+    h1, h2 {
+      color: #ff2e63;
+    }
+
+    button {
+      background: #ff2e63;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    #noBtn {
+      background: #555;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #message {
+      margin-top: 12px;
+      color: #ff2e63;
+      font-size: 16px;
+      min-height: 22px;
+    }
+
+    .reminder {
+      background: #fff0f5;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 15px;
+      font-size: 15px;
+      color: #ff2e63;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+    }
+
+    .heart {
+      position: absolute;
+      animation: float 5s infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1></h1>
+  <p id="question">Hey Mr. Juagal enti idi antha anukuntunva?
+    Eroju pichi ekidaam ani fix ayipoya so please cooperate 😌</p>
+
+  <div id="options">
+    <button onclick="start()"> ready? koni questions osatyee answer chesey amma bujji ga </button>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="final" class="hidden">
+
+    <div class="reminder">
+      💌 <strong>Reminding you: that </strong><br><br>
+      You are doing great ✨<br>
+      I will always be there for you 🤍<br>
+      Don’t stress out alone — I am with you 🫂
+    </div>
+
+    <h2>YEAHH FINALYYY Will you be my VALENTINE, my cutu?? 🌻✨ </h2>
+    <button onclick="sayYes()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+
+    <div id="yesMessage" class="hidden">
+      YAYYYY 💖💖💖<br><br>
+      Ik i didnt give you chance to think onlyy but my point is also the same 😌💞<br>
+      Muahhhhhhhh🥰
+    </div>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+  let step = 0;
+
+  const questions = [
+    {
+      q: "Here we Go What do you like the most in me? 👀",
+      options: [
+        { text: "Personality ", reply: "Thanks mari 💞" },
+        { text: "Cutness 🥹", reply: "Hehe I’ll accept that 😌" },
+        { text: "Looks 😍", reply: "urkooo sigguestundi 😏" },
+        { text: "Everything 😌", reply: "perfect. 10/10 Gold star ⭐" }
+      ]
+    },
+    {
+      q: " Do you think you can handle me? 😏",
+      options: [
+        { text: "Yes 😎", reply: "chudaam mari 🔥" },
+        { text: "Partially yes 😬", reply: "I’ll help you, don’t worry 😏" },
+        { text: "No choice 😌", reply: "Exactly.. You’re stuck with me 😈" }
+      ]
+    },
+    {
+      q: "One thing I need to improve on?",
+      options: [
+        { text: "Communication ", reply: "Totally agrred 🤍" },
+        { text: "Emotional balance ", reply: "Trying to balance " },
+        { text: "You are just perfect my angel 😇", reply: "STOP 😭 I’m blushing" }
+      ]
+    },
+    {
+      q: "When are you planning to take me seriously?",
+      options: [
+        { text: "Right away ", reply: "As you should 😌🔥" },
+        { text: "I am already serious 😌", reply: "inka chaluuu " }
+      ]
+    },
+    {
+      q: "Do you really miss me ???",
+      options: [
+        { text: "Of course ", reply: "no antey gudestan" },
+        { text: "Obviously yes 😌", reply: "Andke option ivaledu 😏" }
+      ]
+    }
+  ];
+
+  function start() {
+    step = 0;
+    showQuestion();
+  }
+
+  function showQuestion() {
+    if (step >= questions.length) {
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById("options").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+      return;
+    }
+
+    const q = questions[step];
+    document.getElementById("question").innerText = q.q;
+
+    document.getElementById("options").innerHTML = q.options
+      .map(opt =>
+        `<button onclick="nextQuestion('${opt.reply}')">${opt.text}</button>`
+      )
+      .join("");
+  }
+
+  function nextQuestion(reply) {
+    document.getElementById("message").innerText = reply;
+    step++;
+    setTimeout(() => {
+      document.getElementById("message").innerText = "";
+      showQuestion();
+    }, 900);
+  }
+
+  function sayYes() {
+    document.getElementById("yesMessage").classList.remove("hidden");
+    for (let i = 0; i < 30; i++) createHeart();
+  }
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+</script>
+
+</body>
+</html>
